@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# sqlite databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+/prisma/*.db*
+/data/*.db*

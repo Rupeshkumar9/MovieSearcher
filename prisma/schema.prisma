@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String          @id @default(cuid())
+  name         String
+  email        String          @unique
+  passwordHash String
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  favorites    Favorite[]
+  watchlist    WatchlistItem[]
+  reviews      Review[]
+}
+
+model Favorite {
+  id          String   @id @default(cuid())
+  userId      String
+  tmdbMovieId Int
+  title       String
+  posterPath  String?
+  releaseYear String?
+  voteAverage Float?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tmdbMovieId])
+  @@index([userId])
+}
+
+model WatchlistItem {
+  id          String   @id @default(cuid())
+  userId      String
+  tmdbMovieId Int
+  title       String
+  posterPath  String?
+  releaseYear String?
+  voteAverage Float?
+  status      String   @default("plan_to_watch")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tmdbMovieId])
+  @@index([userId])
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  userId      String
+  tmdbMovieId Int
+  rating      Int
+  title       String
+  body        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([tmdbMovieId])
+  @@index([userId])
+}

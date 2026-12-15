@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+A Next js based movie searcher app with the modern ui and lot of features-
 
-## Getting Started
+Features- 
 
-First, run the development server:
+- Search movies
+- View details
+- Responsive UI
+- Favorites (Local Storage)
+- Trending
+- Popular
+- Top Rated
+- Pagination
+- Dark mode
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+More Advanced-
+- Authentication(session based)
+- Watchlist
+- Backend(use next server and api)
+- Reviews
+- Recommendations
+- for this testing app (we can use the sql lite db with sequential orm(maybe typo name check it))
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+use the tmdb api for movie data and fetch in the backend side and don't expose tmdb api in the client.
+- the ui should repsonsive and user friendly. keep the direcotry mainrainable and use resuable componentd and  react fetures with next js integrations and organised the directory as scalable app - in the ui for movie mention casts, reviews and other things provided by the api.
+- set it up and if you need i can take the api token first and you fetch some mock tests to get strutcure of the api feature implemention the ui if you wanted.
+- there is a mockup image for the ui it should look like this - "D:\code_hobby\projects\movieSearchApp\movie_mockup.png" although the ui should design like this, this is only a sample concept and don't take literally as many features can change and site data is dynamic anyway.
+- the code should be redable for humans and use typescript, axios for the api getchign etc.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+
